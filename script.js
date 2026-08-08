@@ -67,7 +67,7 @@ yesBtn.onclick = () => {
 // Relationship Timer
 // ==============================
 
-const startDate = new Date("2019-08-25T00:00:00");
+const startDate = new Date("2019-08-29T00:00:00");
 
 function updateTimer() {
 
@@ -109,7 +109,7 @@ const message = `
 
 My Dearest Love,
 
-On 25 August 2019,
+On 29 August 2019,
 my life became more beautiful because of you.
 
 Every smile,

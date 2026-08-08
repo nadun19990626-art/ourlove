@@ -1,440 +1,876 @@
-/* =========================================
-   FULL SCREEN TREE
-========================================= */
+/* =========================================================
+   💕 ANNIVERSARY LOVE STORY
+   FULL SCREEN RESPONSIVE DESIGN
+   ========================================================= */
+
+
+/* =========================================================
+   RESET
+   ========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
 
 html,
 body {
     width: 100%;
-    height: 800%;
+    height: 100%;
     margin: 0;
     padding: 0;
     overflow: hidden;
 }
 
+
+/* =========================================================
+   BODY
+   ========================================================= */
+
+body {
+    background: linear-gradient(
+        180deg,
+        #ffb6c1 0%,
+        #ffdce8 55%,
+        #fff5f8 100%
+    );
+}
+
+
+/* =========================================================
+   🌳 TREE CANVAS
+   ========================================================= */
+
 #treeCanvas {
+
     position: fixed;
+
     top: 0;
     left: 0;
 
-    width: 100%;
-    height: 800%;
+    width: 100vw;
+    height: 100vh;
 
     display: block;
 
     z-index: 1;
+
     pointer-events: none;
 }
 
 
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:'Poppins',sans-serif;
-}
+/* =========================================================
+   💕 INTRO PAGE
+   ========================================================= */
 
-body{
-    overflow:hidden;
-    background:linear-gradient(180deg,#ffb6c1,#ffdce8,#fff);
-}
+#intro {
 
-/* ==========================
-        INTRO PAGE
-========================== */
+    position: fixed;
 
-#intro{
-    position:fixed;
-    width:100%;
-    height:100vh;
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    align-items:center;
-    background:linear-gradient(135deg,#ff80ab,#ffc1e3);
-    z-index:999;
-    transition:1.5s;
-}
+    inset: 0;
 
-#intro h1{
-    color:white;
-    font-size:50px;
-    margin-bottom:40px;
-    text-shadow:0 0 20px hotpink;
-}
+    width: 100vw;
+    height: 100vh;
 
-.buttons{
-    display:flex;
-    gap:40px;
-}
+    display: flex;
 
-button{
-    padding:15px 45px;
-    border:none;
-    border-radius:40px;
-    cursor:pointer;
-    font-size:22px;
-    transition:.3s;
-}
+    flex-direction: column;
 
-#yesBtn{
-    background:#ff0066;
-    color:white;
-    box-shadow:0 0 20px #ff0066;
-}
+    justify-content: center;
 
-#yesBtn:hover{
-    transform:scale(1.1);
-}
+    align-items: center;
 
-#noBtn{
-    background:white;
-    color:#ff0066;
-    position:relative;
-}
+    text-align: center;
 
-/* ==========================
-      MAIN STORY
-========================== */
+    background:
+        linear-gradient(
+            135deg,
+            #ff80ab,
+            #ffc1e3
+        );
 
-#story{
-    display:none;
-    width:100%;
-    height:100vh;
-    position:relative;
-}
+    z-index: 999;
 
-/* Canvas */
-
-#treeCanvas{
-    position:absolute;
-    width:100%;
-    height:100%;
-}
-
-/* Overlay */
-
-#overlay{
-
-    position:absolute;
-
-    width:100%;
-    height:100%;
-
-    display:flex;
-
-    justify-content:flex-start;
-
-    align-items:center;
-
-    padding-left:70px;
-
-}
-#leftPanel{
-
-    width:42%;
-
-    display:flex;
-
-    flex-direction:column;
-
-    justify-content:center;
-
-    z-index:10;
+    transition: 1.5s ease;
 
 }
 
-.title{
 
-    font-size:58px;
+/* Intro title */
 
-    color:white;
+#intro h1 {
 
-    text-shadow:0 0 20px hotpink;
+    color: white;
 
-}
+    font-size: clamp(
+        36px,
+        4vw,
+        58px
+    );
 
-#leftPanel h2{
-
-    color:white;
-
-    margin-top:10px;
-
-}
-
-#timer{
-
-    margin-top:25px;
-
-    font-size:28px;
-
-    color:white;
-
-}
-
-#letter{
-
-    margin-top:25px;
-
-}
-
-.title{
-
-    margin-top:25px;
-
-    font-size:58px;
-
-    color:white;
+    margin-bottom: 40px;
 
     text-shadow:
-
-    0 0 25px deeppink,
-
-    0 0 50px hotpink;
+        0 0 20px hotpink,
+        0 0 40px rgba(255, 20, 147, .5);
 
 }
 
-#overlay h2{
 
-    color:white;
+/* Intro buttons */
 
-    margin-top:10px;
+.buttons {
 
-    font-size:28px;
+    display: flex;
 
-}
+    gap: 40px;
 
-#timer{
+    justify-content: center;
 
-    margin-top:25px;
-
-    font-size:30px;
-
-    color:rgb(255, 255, 255);
-
-    text-shadow:0 0 15px black;
+    align-items: center;
 
 }
 
-#letter{
 
-    margin-top:35px;
+button {
 
-    width:750px;
+    padding: 15px 45px;
 
-    max-width:90%;
+    border: none;
 
-    background:rgba(255,255,255,.18);
+    border-radius: 40px;
 
-    backdrop-filter:blur(8px);
+    cursor: pointer;
 
-    border-radius:20px;
+    font-size: 22px;
 
-    padding:25px;
-
-    color:#6d214f(7, 7, 7);
-
-    font-size:22px;
-
-    line-height:38px;
-
-    box-shadow:0 0 30px rgba(255,255,255,.4);
+    transition: .3s ease;
 
 }
 
-.gallery{
 
-    display:grid;
+#yesBtn {
 
-    grid-template-columns:repeat(3,120px);
+    background: #ff0066;
 
-    gap:18px;
+    color: white;
 
-    margin-top:35px;
-
-}
-
-.gallery img{
-
-    width:120px;
-
-    height:120px;
-
-    border-radius:18px;
-
-    object-fit:cover;
+    box-shadow:
+        0 0 20px #ff0066,
+        0 0 40px rgba(255, 0, 102, .35);
 
 }
 
-.gallery img:hover{
 
-    transform:translateY(-15px) scale(1.1);
+#yesBtn:hover {
 
-}
-
-#musicBtn{
-
-    position:absolute;
-
-    right:30px;
-
-    top:30px;
-
-    pointer-events:auto;
-
-    background:#ff0066;
-
-    color:white;
+    transform: scale(1.1);
 
 }
 
-/* Floating animation */
 
-.gallery img{
+#noBtn {
 
-    animation:float 4s ease-in-out infinite;
+    background: white;
 
-}
+    color: #ff0066;
 
-.gallery img:nth-child(2){
-
-    animation-delay:.8s;
+    position: relative;
 
 }
 
-.gallery img:nth-child(3){
 
-    animation-delay:1.4s;
+/* =========================================================
+   💗 MAIN STORY
+   ========================================================= */
 
-}
+#story {
 
-.gallery img:nth-child(4){
+    position: fixed;
 
-    animation-delay:2s;
+    inset: 0;
 
-}
+    width: 100vw;
+    height: 100vh;
 
-.gallery img:nth-child(5){
-
-    animation-delay:2.7s;
-
-}
-
-@keyframes float{
-
-0%{
-
-transform:translateY(0px);
+    overflow: hidden;
 
 }
 
-50%{
 
-transform:translateY(-18px);
+/* =========================================================
+   🌳 CANVAS INSIDE STORY
+   ========================================================= */
 
-}
+#story #treeCanvas {
 
-100%{
+    position: fixed;
 
-transform:translateY(0px);
+    inset: 0;
 
-}
+    width: 100vw;
+    height: 100vh;
 
-}
+    z-index: 1;
 
-/* Fade Animation */
-
-.fadeOut{
-
-opacity:0;
-
-visibility:hidden;
+    pointer-events: none;
 
 }
 
-.fadeIn{
 
-display:block !important;
+/* =========================================================
+   💕 OVERLAY
+   ========================================================= */
 
-animation:appear 2s;
+#overlay {
+    position: fixed;
+    inset: 0;
+
+    width: 100vw;
+    height: 100vh;
+
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+
+    padding-left: 7vw;
+    padding-top: 45px;
+    padding-right: 20px;
+
+    z-index: 10;
+
+    pointer-events: none;
+}
+
+/* =========================================================
+   💌 LEFT CONTENT
+   ========================================================= */
+
+#leftPanel {
+    width: 45vw;
+    max-width: 650px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+
+    z-index: 10;
+}
+
+
+/* =========================================================
+   💖 TITLE
+   ========================================================= */
+
+.title {
+    margin: 0;
+
+    font-size: clamp(38px, 3.4vw, 52px);
+
+    line-height: 1.1;
+
+    color: white;
+
+    text-shadow:
+        0 0 20px deeppink,
+        0 0 40px hotpink,
+        0 0 60px rgba(255, 20, 147, .5);
+}
+
+
+/* =========================================================
+   📅 SINCE
+   ========================================================= */
+
+#overlay h2 {
+    color: white;
+
+    margin-top: 10px;
+
+    font-size: clamp(18px, 1.6vw, 24px);
+
+    line-height: 1.3;
+}
+
+
+/* =========================================================
+   ⏳ TIMER
+   ========================================================= */
+
+#timer {
+    margin-top: 18px;
+
+    font-size: clamp(18px, 1.7vw, 25px);
+
+    color: white;
+
+    line-height: 1.4;
+
+    text-shadow:
+        0 0 10px black,
+        0 0 20px rgba(0, 0, 0, .35);
+
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   💌 LOVE LETTER
+   ========================================================= */
+
+#letter {
+    margin-top: 22px;
+
+    width: 100%;
+    max-width: 620px;
+
+    background: rgba(255, 255, 255, .18);
+
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+
+    border-radius: 18px;
+
+    padding: 20px 24px;
+
+    color: #111;
+
+    font-size: clamp(16px, 1.25vw, 19px);
+
+    line-height: 1.55;
+
+    box-shadow:
+        0 0 30px rgba(255, 255, 255, .35);
+
+    text-shadow: none;
+}
+
+
+/* =========================================================
+   📸 GALLERY
+   ========================================================= */
+
+.gallery {
+    display: grid;
+
+    grid-template-columns: repeat(3, 90px);
+
+    gap: 14px;
+
+    margin-top: 22px;
+}
+
+
+/* Gallery images */
+
+.gallery img {
+    width: 90px;
+    height: 90px;
+
+    border-radius: 15px;
+
+    object-fit: cover;
+
+    animation: float 4s ease-in-out infinite;
+
+    transition: .3s ease;
+}
+
+
+/* Hover */
+
+.gallery img:hover {
+
+    transform:
+        translateY(-15px)
+        scale(1.08);
 
 }
 
-@keyframes appear{
 
-from{
+/* Floating delays */
 
-opacity:0;
+.gallery img:nth-child(2) {
 
-}
-
-to{
-
-opacity:1;
+    animation-delay: .8s;
 
 }
 
-}
+.gallery img:nth-child(3) {
 
-/* Mobile */
-
-@media(max-width:768px){
-
-#intro h1{
-
-font-size:38px;
+    animation-delay: 1.4s;
 
 }
 
-button{
+.gallery img:nth-child(4) {
 
-font-size:18px;
-
-padding:12px 28px;
+    animation-delay: 2s;
 
 }
 
-.title{
+.gallery img:nth-child(5) {
 
-font-size:36px;
-
-}
-
-#overlay h2{
-
-font-size:20px;
+    animation-delay: 2.7s;
 
 }
 
-#timer{
 
-font-size:22px;
+/* =========================================================
+   🎵 MUSIC BUTTON
+   ========================================================= */
+
+#musicBtn {
+
+    position: fixed;
+
+    right: 25px;
+
+    top: 25px;
+
+    z-index: 100;
+
+    pointer-events: auto;
+
+    background: #ff0066;
+
+    color: white;
+
+    padding:
+        14px 30px;
+
+    border-radius:
+        35px;
+
+    font-size: 20px;
+
+    box-shadow:
+        0 0 20px
+        rgba(
+            255,
+            0,
+            102,
+            .45
+        );
 
 }
 
-.gallery{
 
-flex-wrap:wrap;
+/* =========================================================
+   💕 FLOATING PHOTO ANIMATION
+   ========================================================= */
 
-justify-content:center;
+@keyframes float {
 
-bottom:15px;
+    0% {
+
+        transform:
+            translateY(0);
+
+    }
+
+    50% {
+
+        transform:
+            translateY(-14px);
+
+    }
+
+    100% {
+
+        transform:
+            translateY(0);
+
+    }
 
 }
 
-.gallery img{
 
-width:100px;
+/* =========================================================
+   💕 INTRO FADE
+   ========================================================= */
 
-height:100px;
+.fadeOut {
+
+    opacity: 0;
+
+    visibility: hidden;
+
+}
+
+
+.fadeIn {
+
+    display: block !important;
+
+    animation:
+        appear 2s ease;
 
 }
 
-#letter{
 
-font-size:18px;
+@keyframes appear {
 
-line-height:30px;
+    from {
+
+        opacity: 0;
+
+    }
+
+    to {
+
+        opacity: 1;
+
+    }
 
 }
+
+
+/* =========================================================
+   💻 LARGE DESKTOP
+   ========================================================= */
+
+@media (min-width: 1400px) {
+
+    #overlay {
+
+        padding-left: 7vw;
+
+    }
+
+    #leftPanel {
+
+        width: 46vw;
+
+    }
+
+    #letter {
+
+        width: 650px;
+
+    }
+
+}
+
+
+/* =========================================================
+   💻 NORMAL LAPTOP
+   ========================================================= */
+
+@media (
+    min-width: 900px
+) and (
+    max-width: 1399px
+) {
+
+    #overlay {
+
+        padding-left: 6vw;
+
+        padding-right: 3vw;
+
+    }
+
+    #leftPanel {
+
+        width: 47vw;
+
+    }
+
+    .title {
+
+        font-size:
+            clamp(
+                38px,
+                4vw,
+                55px
+            );
+
+    }
+
+    #letter {
+
+        width: 600px;
+
+        font-size: 19px;
+
+        line-height: 1.55;
+
+    }
+
+    .gallery img {
+
+        width: 105px;
+
+        height: 105px;
+
+    }
+
+}
+
+
+/* =========================================================
+   📱 TABLET
+   ========================================================= */
+
+@media (
+    min-width: 769px
+) and (
+    max-width: 899px
+) {
+
+    #overlay {
+
+        padding-left: 35px;
+
+    }
+
+    #leftPanel {
+
+        width: 52vw;
+
+    }
+
+    .title {
+
+        font-size: 42px;
+
+    }
+
+    #overlay h2 {
+
+        font-size: 22px;
+
+    }
+
+    #timer {
+
+        font-size: 22px;
+
+    }
+
+    #letter {
+
+        width: 90%;
+
+        font-size: 17px;
+
+        line-height: 1.5;
+
+    }
+
+    .gallery img {
+
+        width: 90px;
+
+        height: 90px;
+
+    }
+
+}
+
+
+/* =========================================================
+   📱 MOBILE
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+    #story {
+
+        overflow-y: auto;
+
+        overflow-x: hidden;
+
+    }
+
+
+    #overlay {
+
+        min-height: 100vh;
+
+        height: auto;
+
+        padding:
+            30px 20px 40px;
+
+        align-items: flex-start;
+
+    }
+
+
+    #leftPanel {
+
+        width: 100%;
+
+        max-width: 100%;
+
+        align-items: center;
+
+        text-align: center;
+
+        padding-top: 50px;
+
+    }
+
+
+    .title {
+
+        font-size: 36px;
+
+        line-height: 1.1;
+
+    }
+
+
+    #overlay h2 {
+
+        font-size: 20px;
+
+        margin-top: 12px;
+
+    }
+
+
+    #timer {
+
+        font-size: 20px;
+
+        margin-top: 20px;
+
+    }
+
+
+    #letter {
+
+        width: 100%;
+
+        margin-top: 25px;
+
+        padding: 20px;
+
+        font-size: 17px;
+
+        line-height: 1.6;
+
+    }
+
+
+    .gallery {
+
+        grid-template-columns:
+            repeat(
+                3,
+                90px
+            );
+
+        justify-content: center;
+
+        gap: 12px;
+
+        margin-top: 25px;
+
+    }
+
+
+    .gallery img {
+
+        width: 90px;
+
+        height: 90px;
+
+    }
+
+
+    #musicBtn {
+
+        top: 15px;
+
+        right: 15px;
+
+        padding:
+            11px 20px;
+
+        font-size: 17px;
+
+    }
+
+}
+
+
+/* =========================================================
+   📱 VERY SMALL PHONE
+   ========================================================= */
+
+@media (max-width: 480px) {
+
+    #leftPanel {
+
+        padding-top: 60px;
+
+    }
+
+
+    .title {
+
+        font-size: 30px;
+
+    }
+
+
+    #overlay h2 {
+
+        font-size: 18px;
+
+    }
+
+
+    #timer {
+
+        font-size: 17px;
+
+    }
+
+
+    #letter {
+
+        font-size: 15px;
+
+        padding: 17px;
+
+    }
+
+
+    .gallery {
+
+        grid-template-columns:
+            repeat(
+                3,
+                75px
+            );
+
+        gap: 8px;
+
+    }
+
+
+    .gallery img {
+
+        width: 75px;
+
+        height: 75px;
+
+    }
+
+
+    #musicBtn {
+
+        padding:
+            9px 16px;
+
+        font-size: 15px;
+
+    }
 
 }

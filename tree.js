@@ -10,6 +10,11 @@ let flowers = [];
 let petals = [];
 
 let started = false;
+// ==========================================
+// 🌳 TREE SIZE
+// ==========================================
+
+const TREE_SCALE = 0.95;
 
 // ==========================================
 // Canvas
@@ -47,14 +52,14 @@ class Branch {
         this.x = x;
         this.y = y;
 
-        this.length = length;
-        this.angle = angle;
+        this.length = length * TREE_SCALE;
+this.angle = angle;
 
-        this.width = width;
-        this.depth = depth;
+this.width = width * TREE_SCALE;
+this.depth = depth;
 
-        this.progress = 0;
-        this.curve = (Math.random() - 0.5) * 35;
+this.progress = 0;
+this.curve = (Math.random() - 0.5) * 35 * TREE_SCALE;
 
         this.childrenCreated = false;
     }
@@ -513,7 +518,126 @@ function createPetals() {
 // ==========================================
 // 💕 Animation
 // ==========================================
+// ========================================
+// 🌳 Tree Roots
+// ========================================
 
+function drawRoots() {
+
+    const baseX = canvas.width * 0.75;
+    const baseY = canvas.height - 70;
+
+    ctx.save();
+
+    ctx.strokeStyle = "#5d3b28";
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+
+    // Main root
+    ctx.beginPath();
+    ctx.moveTo(baseX, baseY);
+
+    ctx.quadraticCurveTo(
+        baseX - 20,
+        baseY + 12,
+        baseX - 65,
+        baseY + 28
+    );
+
+    ctx.lineWidth = 9;
+    ctx.stroke();
+
+
+    // Left root
+    ctx.beginPath();
+    ctx.moveTo(baseX - 5, baseY + 5);
+
+    ctx.quadraticCurveTo(
+        baseX - 45,
+        baseY + 25,
+        baseX - 105,
+        baseY + 38
+    );
+
+    ctx.lineWidth = 6;
+    ctx.stroke();
+
+
+    // Left small root
+    ctx.beginPath();
+    ctx.moveTo(baseX - 25, baseY + 18);
+
+    ctx.quadraticCurveTo(
+        baseX - 65,
+        baseY + 42,
+        baseX - 135,
+        baseY + 45
+    );
+
+    ctx.lineWidth = 4;
+    ctx.stroke();
+
+
+    // Right root
+    ctx.beginPath();
+    ctx.moveTo(baseX + 5, baseY + 5);
+
+    ctx.quadraticCurveTo(
+        baseX + 45,
+        baseY + 25,
+        baseX + 105,
+        baseY + 38
+    );
+
+    ctx.lineWidth = 6;
+    ctx.stroke();
+
+
+    // Right small root
+    ctx.beginPath();
+    ctx.moveTo(baseX + 25, baseY + 18);
+
+    ctx.quadraticCurveTo(
+        baseX + 70,
+        baseY + 42,
+        baseX + 140,
+        baseY + 45
+    );
+
+    ctx.lineWidth = 4;
+    ctx.stroke();
+
+
+    // Extra curved roots
+    ctx.beginPath();
+    ctx.moveTo(baseX - 10, baseY + 12);
+
+    ctx.quadraticCurveTo(
+        baseX - 30,
+        baseY + 35,
+        baseX - 55,
+        baseY + 55
+    );
+
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+
+    ctx.beginPath();
+    ctx.moveTo(baseX + 10, baseY + 12);
+
+    ctx.quadraticCurveTo(
+        baseX + 35,
+        baseY + 35,
+        baseX + 60,
+        baseY + 55
+    );
+
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    ctx.restore();
+}
 function animate() {
 
     ctx.clearRect(
